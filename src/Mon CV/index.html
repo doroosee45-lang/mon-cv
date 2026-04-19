@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Meya Dorodoro | CV Digital - Ingénieur Full Stack & IT</title>
+  <!-- Tailwind CSS (lightweight) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#0f2b3d',
+            secondary: '#1e4a6b',
+            accent: '#2c7da0',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'Segoe UI', 'sans-serif'],
+          },
+          animation: {
+            fadeIn: 'fadeIn 0.4s ease-out',
+          },
+          keyframes: {
+            fadeIn: { '0%': { opacity: '0', transform: 'translateY(8px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } }
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- React, ReactDOM, React Router DOM (UMD) -->
+  <script src="https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.development.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.development.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-router-dom@6.14.2/umd/react-router-dom.development.js"></script>
+  <!-- Recharts UMD -->
+  <script src="https://cdn.jsdelivr.net/npm/recharts@2.12.7/umd/Recharts.js"></script>
+  <!-- Babel standalone pour JSX -->
+  <script src="https://cdn.jsdelivr.net/npm/babel-standalone@6.26.0/babel.min.js"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    body { background: #f8fafc; }
+    .card-hover { transition: all 0.2s; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -12px rgba(0,0,0,0.1); }
+    .gradient-hero { background: linear-gradient(135deg, #0f2b3d 0%, #1e4a6b 100%); }
+  </style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+  // Vérifier que Recharts est bien chargé
+  const { RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar, ResponsiveContainer, Tooltip } = Recharts;
+  const { HashRouter, Routes, Route, Link, useNavigate, useLocation } = ReactRouterDOM;
+
+  // ----- Contexte d'authentification simple -----
+  const AuthContext = React.createContext(null);
+  const useAuth = () => React.useContext(AuthContext);
+
+  const AuthProvider = ({ children }) => {
+    const [user, setUser] = React.useState(() => localStorage.getItem('admin_logged') === 'true');
+    const login = (email, pwd) => {
+      if (email === 'admin@omedev.com' && pwd === 'admin123') {
+        localStorage.setItem('admin_logged', 'true');
+        setUser(true);
+        return true;
+      }
+      return false;
+    };
+    const logout = () => {
+      localStorage.removeItem('admin_logged');
+      setUser(false);
+    };
+    return <AuthContext.Provider value={{ user, login, logout }}>{children}</AuthContext.Provider>;
+  };
+
+  // ----- Composant de navigation -----
+  const NavLink = ({ to, children }) => {
+    const location = useLocation();
+    const isActive = location.pathname === to;
+    return (
+      <Link to={to} className={`px-3 py-2 rounded-md text-sm font-medium transition ${isActive ? 'bg-primary text-white' : 'text-gray-700 hover:bg-gray-100'}`}>
+        {children}
+      </Link>
+    );
+  };
+
+  const Layout = ({ children }) => {
+    const { user, logout } = useAuth();
+    const navItems = [
+      { path: '/', label: 'Accueil' },
+      { path: '/competences', label: 'Compétences' },
+      { path: '/experiences', label: 'Expériences' },
+      { path: '/formations', label: 'Formations' },
+      { path: '/projets', label: 'Projets' },
+      { path: '/realisations', label: 'Réalisations' },
+      { path: '/about', label: 'À propos' },
+      { path: '/contact', label: 'Contact' },
+    ];
+    return (
+      <div className="min-h-screen flex flex-col">
+        <nav className="bg-white/90 backdrop-blur-sm shadow-sm sticky top-0 z-40 border-b border-gray-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-wrap justify-between items-center py-3">
+              <div className="text-xl font-bold text-primary"><span className="text-accent">Meya</span> Dorodoro</div>
+              <div className="flex flex-wrap gap-1 items-center">
+                {navItems.map(item => <NavLink key={item.path} to={item.path}>{item.label}</NavLink>)}
+                {!user ? (
+                  <Link to="/admin/login" className="ml-2 px-3 py-2 rounded-md text-sm font-medium bg-secondary text-white hover:bg-primary">Admin</Link>
+                ) : (
+                  <button onClick={logout} className="ml-2 px-3 py-2 rounded-md text-sm font-medium bg-red-600 text-white hover:bg-red-700">Déconnexion</button>
+                )}
+              </div>
+            </div>
+          </div>
+        </nav>
+        <main className="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">{children}</main>
+        <footer className="bg-white border-t border-gray-200 py-6 mt-12">
+          <div className="text-center text-gray-500 text-sm">© 2025 Meya Dorodoro — Ingénieur Full Stack MERN | CV digital interactif</div>
+        </footer>
+      </div>
+    );
+  };
+
+  // ----- PAGE ACCUEIL -----
+  const Accueil = () => {
+    const stats = [
+      { label: "Années d'exp.", value: "7+" },
+      { label: "Projets livrés", value: "25+" },
+      { label: "Clients", value: "30+" },
+      { label: "Certifications", value: "8" }
+    ];
+    return (
+      <div className="animate-fadeIn">
+        <div className="gradient-hero rounded-2xl p-8 text-white mb-12 shadow-xl">
+          <div className="max-w-2xl">
+            <h1 className="text-4xl md:text-5xl font-bold mb-4">Meya Dorodoro</h1>
+            <p className="text-xl md:text-2xl opacity-90 mb-4">Ingénieur en informatique appliquée & Développeur Full Stack MERN</p>
+            <p className="text-gray-200 mb-6">Polyvalent : développement web, réseaux, maintenance, gestion de projet et transformation digitale.</p>
+            <div className="flex gap-4 flex-wrap">
+              <a href="#contact" className="bg-white text-primary px-5 py-2 rounded-full font-semibold shadow hover:bg-gray-100 transition">📄 Demander un devis</a>
+              <a href="#audit" className="border border-white px-5 py-2 rounded-full font-semibold hover:bg-white/10 transition">🔍 Audit gratuit</a>
+            </div>
+          </div>
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+          {stats.map(s => (
+            <div key={s.label} className="bg-white p-5 rounded-xl shadow-sm text-center border"><div className="text-3xl font-bold text-primary">{s.value}</div><div className="text-gray-500">{s.label}</div></div>
+          ))}
+        </div>
+        <div className="bg-white p-6 rounded-xl shadow-sm mb-10">
+          <h2 className="text-2xl font-semibold mb-4">🎯 Services clés</h2>
+          <div className="grid md:grid-cols-4 gap-4">
+            {['Développement MERN', 'Infrastructure & Réseaux', 'Cybersécurité & CCTV', 'Audit & Conseil IT'].map(s => (
+              <div key={s} className="flex items-center gap-2 bg-gray-50 p-3 rounded-lg"><i className="fas fa-check-circle text-accent"></i><span>{s}</span></div>
+            ))}
+          </div>
+        </div>
+        <div className="bg-white p-6 rounded-xl shadow-sm">
+          <h2 className="text-2xl font-semibold mb-3">📞 Contact rapide</h2>
+          <form className="grid md:grid-cols-2 gap-4" onSubmit={e => e.preventDefault()}>
+            <input type="text" placeholder="Nom" className="border p-2 rounded" />
+            <input type="email" placeholder="Email" className="border p-2 rounded" />
+            <textarea placeholder="Message" className="border p-2 rounded md:col-span-2" rows="2"></textarea>
+            <button className="bg-primary text-white py-2 rounded hover:bg-secondary">Envoyer</button>
+          </form>
+        </div>
+      </div>
+    );
+  };
+
+  // ----- COMPÉTENCES (avec graphique Radar) -----
+  const Competences = () => {
+    const radarData = [
+      { subject: 'MERN Stack', A: 95 },
+      { subject: 'Réseaux', A: 88 },
+      { subject: 'Maintenance', A: 85 },
+      { subject: 'Sécurité/CCTV', A: 80 },
+      { subject: 'Gestion de projet', A: 87 },
+      { subject: 'Data Analytics', A: 75 },
+    ];
+    return (
+      <div>
+        <h1 className="text-3xl font-bold mb-6">🧠 Compétences techniques</h1>
+        <div className="grid lg:grid-cols-2 gap-8">
+          <div className="bg-white p-4 rounded-xl shadow">
+            <h3 className="text-xl font-semibold mb-2">Radar des expertises</h3>
+            <ResponsiveContainer width="100%" height={300}>
+              <RadarChart data={radarData} outerRadius="80%">
+                <PolarGrid />
+                <PolarAngleAxis dataKey="subject" tick={{ fontSize: 12 }} />
+                <PolarRadiusAxis angle={30} domain={[0, 100]} />
+                <Radar name="Maitrise" dataKey="A" stroke="#2c7da0" fill="#2c7da0" fillOpacity={0.6} />
+                <Tooltip />
+              </RadarChart>
+            </ResponsiveContainer>
+          </div>
+          <div className="bg-white p-5 rounded-xl shadow">
+            <h3 className="text-xl font-semibold">Stack & Outils</h3>
+            <div className="mt-3 space-y-2">
+              <p><i className="fab fa-react text-accent w-6"></i> React, Next.js, Tailwind</p>
+              <p><i className="fab fa-node-js text-accent w-6"></i> Node.js, Express, MongoDB</p>
+              <p><i className="fas fa-network-wired text-accent w-6"></i> Réseaux (Cisco, TCP/IP)</p>
+              <p><i className="fas fa-video text-accent w-6"></i> Hikvision, vidéosurveillance</p>
+              <p><i className="fas fa-chart-line text-accent w-6"></i> Gestion de projet, Méthodologies Agiles</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  // ----- EXPÉRIENCES -----
+  const Experiences = () => {
+    const experiences = [
+      { titre: "Chef de projet digital & UI/UX", entreprise: "OMDEVE Services", date: "2024 - aujourd'hui", desc: "Conception architecturale d'un site 30+ pages (front-office, espace client, back-office) pour services numériques et énergétiques." },
+      { titre: "Supervision numérique - Projet écologique", entreprise: "UK-CENA (Kinshasa)", date: "2023", desc: "Supervision digitale du projet de construction écologique sur le site de N'sele." },
+      { titre: "Secrétaire général / IT Manager", entreprise: "CEMAV / RDC", date: "2021-2023", desc: "Gestion administrative, coordination IT, maintenance parc informatique." },
+      { titre: "Agent sous-traitant", entreprise: "Vodacom & TMB Kikwit", date: "2019-2021", desc: "Support technique, gestion de bases de données clients, résolution d'incidents." },
+      { titre: "Formateur en cybercafé", entreprise: "GLODANET & D-MEY", date: "2018-2020", desc: "Formation bureautique, maintenance et assistance utilisateurs." }
+    ];
+    return (
+      <div>
+        <h1 className="text-3xl font-bold mb-6">💼 Parcours professionnel</h1>
+        <div className="space-y-6">
+          {experiences.map((exp, idx) => (
+            <div key={idx} className="bg-white p-5 rounded-xl shadow-sm border-l-4 border-accent card-hover">
+              <div className="flex flex-wrap justify-between"><h3 className="text-xl font-semibold">{exp.titre}</h3><span className="text-gray-500 text-sm">{exp.date}</span></div>
+              <p className="text-accent font-medium">{exp.entreprise}</p>
+              <p className="text-gray-600 mt-2">{exp.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  };
+
+  // ----- FORMATIONS -----
+  const Formations = () => {
+    const formations = [
+      { diplome: "Spécialisation en Gestion informatique", ecole: "ISAT Tunis", annee: "2024-2025 (en cours)" },
+      { diplome: "Licence en Télécommunication", ecole: "ISC Kikwit", annee: "2022-2024" },
+      { diplome: "Graduat Technique de Maintenance & Réseaux", ecole: "ISC Kikwit", annee: "2019-2022" },
+      { diplome: "Baccalauréat Commerciale Informatique", ecole: "ITC Ndungi / Kikwit", annee: "2012-2018" },
+      { diplome: "Formation incubateur entrepreneurial", ecole: "ICV 27e / CON VALORES (Espagne)", annee: "2023" },
+      { diplome: "Développement web MERN", ecole: "Tré Alfa Formation / Mbe Nova", annee: "2024" }
+    ];
+    return (
+      <div>
+        <h1 className="text-3xl font-bold mb-6">🎓 Formations & Certifications</h1>
+        <div className="grid md:grid-cols-2 gap-5">
+          {formations.map((f, i) => (
+            <div key={i} className="bg-white p-4 rounded-xl shadow-sm"><i className="fas fa-graduation-cap text-accent mr-2"></i><span className="font-semibold">{f.diplome}</span><p className="text-sm text-gray-500">{f.ecole} — {f.annee}</p></div>
+          ))}
+        </div>
+      </div>
+    );
+  };
+
+  // ----- PROJETS -----
+  const Projets = () => {
+    const projects = [
+      { nom: "Système de Gestion Universitaire", tech: "MERN, Tailwind", desc: "Conception complète (gestion des étudiants, notes, emplois du temps) - TFE" },
+      { nom: "Application Guide Touristique RDC", tech: "React, Node, MongoDB", desc: "Plateforme avec destinations, hébergements, avis, back-office complet." },
+      { nom: "Site de vente/location véhicules (1000+ voitures)", tech: "MERN, dashboard", desc: "Catalogue, réservations, garage intégré & back-office professionnel." },
+      { nom: "Site corporate OMDEVE", tech: "React, UI/UX", desc: "Architecture 30+ pages, espace client, gestion de devis." },
+    ];
+    return (
+      <div>
+        <h1 className="text-3xl font-bold mb-6">🚀 Projets majeurs</h1>
+        <div className="grid md:grid-cols-2 gap-6">
+          {projects.map((p, idx) => (
+            <div key={idx} className="bg-white rounded-xl shadow-md p-5 card-hover"><h3 className="text-xl font-bold">{p.nom}</h3><p className="text-accent text-sm">{p.tech}</p><p className="mt-2 text-gray-600">{p.desc}</p><button className="mt-3 text-primary text-sm font-semibold">Demander un devis →</button></div>
+          ))}
+        </div>
+      </div>
+    );
+  };
+
+  // ----- RÉALISATIONS -----
+  const Realisations = () => {
+    const realisations = [
+      "Architecture d’un système complet de devis automatisé (DEV-XXXXXX) pour OMDEVE",
+      "Mise en place d’une infrastructure vidéosurveillance Hikvision pour sites sensibles",
+      "Supervision numérique construction écologique UK-CENA – pilotage à distance",
+      "Formation de +50 agents en bureautique & outils numériques",
+      "Refonte du système réseau et maintenance pour CEMAV/RDC"
+    ];
+    return (
+      <div>
+        <h1 className="text-3xl font-bold mb-6">🏆 Réalisations clés</h1>
+        <div className="bg-white p-6 rounded-xl shadow-md">
+          <ul className="space-y-3">
+            {realisations.map((r, i) => <li key={i} className="flex items-start gap-2"><i className="fas fa-check-circle text-accent mt-1"></i><span>{r}</span></li>)}
+          </ul>
+        </div>
+        <div className="mt-6 grid grid-cols-2 gap-4 text-center"><div className="bg-primary/10 p-3 rounded"><i className="fas fa-chart-line text-2xl"></i><div className="font-bold">+15 projets IT</div></div><div className="bg-primary/10 p-3 rounded"><i className="fas fa-users text-2xl"></i><div className="font-bold">30+ clients accompagnés</div></div></div>
+      </div>
+    );
+  };
+
+  // ----- À PROPOS -----
+  const About = () => {
+    return (
+      <div>
+        <h1 className="text-3xl font-bold mb-4">📌 À propos de Meya Dorodoro</h1>
+        <div className="bg-white p-6 rounded-xl shadow-sm mb-6">
+          <p className="text-gray-700 leading-relaxed">Je suis un technicien polyvalent, alliant une solide formation en maintenance informatique, réseaux et télécommunications à une expérience terrain riche. Actuellement en spécialisation Gestion informatique à l'ISAT Tunis, je maîtrise le développement MERN, l'administration systèmes, la vidéosurveillance et la gestion de projets. Rigoureux, autonome et pédagogue, je mets mes compétences au service de l'innovation et de la transformation digitale.</p>
+        </div>
+        <div className="grid md:grid-cols-2 gap-5">
+          <div className="bg-white p-5 rounded-xl"><i className="fas fa-bullseye text-accent text-xl"></i><h3 className="font-bold text-lg">Mission & Valeurs</h3><p>Excellence technique, intégrité, innovation et accompagnement client durable.</p></div>
+          <div className="bg-white p-5 rounded-xl"><i className="fas fa-certificate text-accent text-xl"></i><h3 className="font-bold text-lg">Certifications</h3><p>Hikvision Certified, Gestion de projet (UK-CENA), Incubation entrepreneuriale ICV, MERN Fullstack.</p></div>
+        </div>
+      </div>
+    );
+  };
+
+  // ----- CONTACT -----
+  const Contact = () => {
+    return (
+      <div>
+        <h1 className="text-3xl font-bold mb-6">📬 Me contacter</h1>
+        <div className="grid md:grid-cols-2 gap-8">
+          <div className="bg-white p-6 rounded-xl shadow">
+            <h3 className="text-xl font-semibold mb-3">Coordonnées</h3>
+            <p><i className="fas fa-phone-alt text-accent w-6"></i> +216 55 116 324</p>
+            <p><i className="fas fa-envelope text-accent w-6"></i> oseedoro@gmail.com</p>
+            <p><i className="fas fa-map-marker-alt text-accent w-6"></i> Kinshasa / RDC & Tunis</p>
+            <div className="mt-4 flex gap-4 text-2xl"><i className="fab fa-linkedin text-gray-600 hover:text-primary"></i><i className="fab fa-github"></i><i className="fab fa-twitter"></i></div>
+            <div className="mt-6 h-40 bg-gray-200 rounded flex items-center justify-center text-gray-500"><i className="fas fa-map-marked-alt mr-2"></i>Google Maps - Kinshasa, Gombe</div>
+          </div>
+          <div className="bg-white p-6 rounded-xl shadow">
+            <form onSubmit={e => e.preventDefault()}>
+              <div className="mb-3"><input type="text" placeholder="Nom complet" className="w-full border p-2 rounded" /></div>
+              <div className="mb-3"><input type="email" placeholder="Email" className="w-full border p-2 rounded" /></div>
+              <div className="mb-3"><input type="text" placeholder="Objet" className="w-full border p-2 rounded" /></div>
+              <div className="mb-3"><textarea rows="3" placeholder="Message" className="w-full border p-2 rounded"></textarea></div>
+              <button className="bg-primary text-white py-2 px-6 rounded hover:bg-secondary">Envoyer message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  // ----- ADMIN LOGIN -----
+  const AdminLogin = () => {
+    const { login, user } = useAuth();
+    const navigate = useNavigate();
+    const [email, setEmail] = React.useState('');
+    const [pwd, setPwd] = React.useState('');
+    const [error, setError] = React.useState('');
+    React.useEffect(() => { if (user) navigate('/admin/dashboard'); }, [user, navigate]);
+    const handleSubmit = (e) => {
+      e.preventDefault();
+      const ok = login(email, pwd);
+      if (ok) navigate('/admin/dashboard');
+      else setError('Identifiants invalides (admin@omedev.com / admin123)');
+    };
+    return (
+      <div className="max-w-md mx-auto bg-white p-8 rounded-xl shadow-lg mt-10">
+        <h2 className="text-2xl font-bold mb-4">Accès administration</h2>
+        {error && <div className="bg-red-100 p-2 rounded text-red-700 mb-3">{error}</div>}
+        <form onSubmit={handleSubmit}>
+          <input type="email" placeholder="Email" className="w-full border p-2 rounded mb-3" value={email} onChange={e=>setEmail(e.target.value)} required />
+          <input type="password" placeholder="Mot de passe" className="w-full border p-2 rounded mb-3" value={pwd} onChange={e=>setPwd(e.target.value)} required />
+          <button className="w-full bg-primary text-white py-2 rounded">Se connecter</button>
+        </form>
+      </div>
+    );
+  };
+
+  // ----- ADMIN DASHBOARD (protégé) -----
+  const AdminDashboard = () => {
+    const { user, logout } = useAuth();
+    const navigate = useNavigate();
+    React.useEffect(() => { if (!user) navigate('/admin/login'); }, [user, navigate]);
+    if (!user) return null;
+    return (
+      <div>
+        <div className="flex justify-between items-center mb-6"><h1 className="text-3xl font-bold">🛡️ Dashboard Admin</h1><button onClick={logout} className="bg-red-600 text-white px-4 py-1 rounded">Déconnexion</button></div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+          <div className="bg-white p-4 rounded-xl shadow"><p className="text-gray-500">Devis en attente</p><p className="text-3xl font-bold">8</p></div>
+          <div className="bg-white p-4 rounded-xl shadow"><p className="text-gray-500">Projets en cours</p><p className="text-3xl font-bold">5</p></div>
+          <div className="bg-white p-4 rounded-xl shadow"><p className="text-gray-500">Messages non lus</p><p className="text-3xl font-bold">12</p></div>
+        </div>
+        <div className="grid lg:grid-cols-2 gap-6">
+          <div className="bg-white p-5 rounded-xl shadow">
+            <h3 className="font-bold text-xl">📋 Derniers devis générés</h3>
+            <ul className="mt-2 space-y-2"><li>DEV-00124 - Client IT Solaire</li><li>DEV-00125 - Pack E-commerce</li><li>DEV-00126 - Audit sécurité</li></ul>
+            <button className="mt-3 text-primary text-sm">Exporter tout (PDF/Excel)</button>
+          </div>
+          <div className="bg-white p-5 rounded-xl shadow">
+            <h3 className="font-bold text-xl">📊 Activité récente</h3>
+            <p>✓ Nouveau client inscrit - OMDEVE SARL</p>
+            <p>✓ Projet 'Migration Cloud' mis à jour</p>
+            <p>✓ Ticket support #342 résolu</p>
+            <div className="mt-4 bg-gray-50 p-2 rounded">✏️ Gestion des rôles (SuperAdmin, Admin, Client) - journal d'audit intégré</div>
+          </div>
+        </div>
+        <div className="mt-6 bg-white p-4 rounded-xl shadow"><h3 className="font-semibold">⚙️ Configuration rapide (Blog, catalogue services, tarifs)</h3><div className="flex gap-3 mt-2"><button className="bg-gray-200 px-3 py-1 rounded">Éditeur blog SEO</button><button className="bg-gray-200 px-3 py-1 rounded">Gérer services</button><button className="bg-gray-200 px-3 py-1 rounded">Paramètres SaaS</button></div></div>
+      </div>
+    );
+  };
+
+  // ----- ROUTEUR PRINCIPAL -----
+  const App = () => {
+    return (
+      <AuthProvider>
+        <HashRouter>
+          <Layout>
+            <Routes>
+              <Route path="/" element={<Accueil />} />
+              <Route path="/competences" element={<Competences />} />
+              <Route path="/experiences" element={<Experiences />} />
+              <Route path="/formations" element={<Formations />} />
+              <Route path="/projets" element={<Projets />} />
+              <Route path="/realisations" element={<Realisations />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/admin/login" element={<AdminLogin />} />
+              <Route path="/admin/dashboard" element={<AdminDashboard />} />
+            </Routes>
+          </Layout>
+        </HashRouter>
+      </AuthProvider>
+    );
+  };
+
+  const root = ReactDOM.createRoot(document.getElementById('root'));
+  root.render(<App />);
+</script>
+</body>
+</html>
