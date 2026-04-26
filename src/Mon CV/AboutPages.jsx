@@ -358,19 +358,19 @@ export default function AboutPage() {
   // Statistiques clés
   const stats = [
     { number: "7+", label: "Années d'expérience" },
-    { number: "30+", label: "Projets réalisés" },
-    { number: "25+", label: "Clients satisfaits" },
+    { number: "6+", label: "Projets réalisés" },
+    { number: "6+", label: "Clients satisfaits" },
     { number: "8", label: "Certifications" }
   ];
 
   // Compétences principales
   const mainSkills = [
     { icon: <Code size={20} />, label: "Développement MERN", color: styles.colors.electric[500] },
-    { icon: <Wifi size={20} />, label: "Réseaux & Télécoms", color: styles.colors.electric[400] },
-    { icon: <Wrench size={20} />, label: "Maintenance IT", color: styles.colors.gold },
-    { icon: <Shield size={20} />, label: "Sécurité & CCTV", color: styles.colors.electric[500] },
+    { icon: <Wifi size={20} />, label: "Réseaux Informatique & Télécoms", color: styles.colors.electric[400] },
+    { icon: <Wrench size={20} />, label: "Maintenance Informatiques", color: styles.colors.gold },
+    { icon: <Shield size={20} />, label: "Sécurité Informatique", color: styles.colors.electric[500] },
     { icon: <FileText size={20} />, label: "Bureautique avancée", color: styles.colors.electric[400] },
-    { icon: <Briefcase size={20} />, label: "Gestion de projet", color: styles.colors.gold }
+    { icon: <Briefcase size={20} />, label: "Gestion de projet & management", color: styles.colors.gold }
   ];
 
   // Couleurs pour les icônes
@@ -605,7 +605,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-3xl mx-auto">
             {[
               { icon: "📧", label: "Email", value: "oseedoro@gmail.com", href: "mailto:oseedoro@gmail.com" },
-              { icon: "📱", label: "Téléphone", value: "+216 55 116 324", href: "tel:+21655116324" },
+              { icon: "📱", label: "Téléphone", value: "+216 55 550359", href: "tel:+21655550359" },
               { icon: "📍", label: "Localisation", value: "Tunis & Kinshasa", href: "#" },
             ].map((contact, idx) => (
               <motion.a

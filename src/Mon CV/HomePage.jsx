@@ -9,9 +9,9 @@ import { useRef, useEffect, useState } from 'react';
 const styles = {
   colors: {
     navy: {
-      50: '#eff6ff', 100: '#dbeafe', 200: '#bfdbfe', 300: '#93c5fd',
+      50: '#eff6ff', 100: '#fedbfc', 200: '#bfdbfe', 300: '#93c5fd',
       400: '#60a5fa', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8',
-      800: '#1e40af', 900: '#1e3a8a', 950: '#172554',
+      800: '#1e40af', 900: '#1e3a8a', 950: '#172c54',
     },
     electric: { 400: '#60a5fa', 500: '#3b82f6', 600: '#2563eb' },
     gold: '#e2a733',
@@ -56,7 +56,7 @@ const globalStyles = `
   }
   .hero-grid {
     position: absolute; inset: 0;
-    background-image: linear-gradient(rgba(59,130,246,0.05) 1px, transparent 1px),
+    background-image: linear-gradient(rgba(187, 59, 246, 0.05) 1px, transparent 1px),
                       linear-gradient(90deg, rgba(59,130,246,0.05) 1px, transparent 1px);
     background-size: 80px 80px;
     mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
@@ -547,15 +547,15 @@ export default function MeyaCV() {
   // Données (inchangées)
   const skills = [
     { icon: '⚡', label: 'Développement Full Stack MERN', desc: 'MongoDB · Express · React · Node.js · REST API · JWT' },
-    { icon: '🌐', label: 'Réseaux & Télécommunications', desc: 'LAN/WAN · Fibre optique · VPN · Routage · Switching' },
-    { icon: '🔧', label: 'Maintenance & Support IT', desc: 'Hardware · Software · Antivirus · Diagnostics · Helpdesk' },
+    { icon: '🌐', label: 'Réseaux & Télécommunications', desc: 'LAN/WAN · VPN · Routage · Switching' },
+    { icon: '🔧', label: 'Maintenance & Support ', desc: 'Hardware · Software · Antivirus · Diagnostics · Helpdesk' },
     { icon: '📹', label: 'Sécurité & Vidéosurveillance', desc: "Hikvision · CCTV · NVR · Contrôle d'accès · Alarmes" },
-    { icon: '📊', label: 'Data & Bases de données', desc: 'MySQL · MongoDB · PostgreSQL · Reporting · Tableaux de bord' },
+    { icon: '📊', label: 'Data & Bases de données', desc: 'MySQL · MongoDB · Xampp · Reporting · Tableaux de bord' },
     { icon: '🎓', label: 'Formation & Pédagogie', desc: 'Bureautique · Transfert de compétences · Accompagnement' },
   ];
 
   const experiences = [
-    { title: "Chef de projet digital & UI/UX", company: 'OMDEVE Services', date: "2024 – Aujourd'hui", active: true, desc: "Conception et architecture complète d'un site web de 30+ pages (front-office, espace client, back-office admin) pour une entreprise de services numériques et énergétiques." },
+    { title: "Chef de projet digital & UI/UX", company: 'OMEDEV Services', date: "2024 – Aujourd'hui", active: true, desc: "Conception et architecture complète d'un site web de 30+ pages (front-office, espace client, back-office admin) pour une entreprise de services numériques et énergétiques." },
     { title: 'Supervision numérique – Projet écologique', company: 'UK-CENA (Kinshasa)', date: '2023', active: false, desc: "Supervision numérique de la réalisation d'un projet de travaux de construction écologique sur le site de N'sele." },
     { title: 'Secrétaire général / IT Manager', company: 'CEMAV (RDC)', date: '2021 – 2023', active: false, desc: 'Gestion administrative, coordination IT, maintenance du parc informatique, supervision des activités.' },
     { title: 'Agent sous-traitant Télécom', company: 'Vodacom & TMB Kikwit', date: '2019 – 2021', active: false, desc: "Support technique, gestion de bases de données clients, résolution d'incidents réseaux." },
@@ -563,34 +563,61 @@ export default function MeyaCV() {
   ];
 
   const formations = [
-    { deg: 'Spécialisation Gestion Informatique', school: 'ISAT Tunis', year: '2024 – 2025 (en cours)', tag: 'En cours' },
+    { deg: 'Spécialisation Gestion Informatique', school: 'ISAT Tunis', year: '2024 – 2026 (en cours)', tag: 'En cours' },
+    { deg: 'Développement Web MERN Full Stack', school: 'Tré Alfa Formation /– Tunis', year: '2025-2026', tag: 'Certifié' },
+    { deg: 'Incubation Entrepreneuriale', school: 'ICV 27e / CON VALORES – Espagne en ligne', year: '2026', tag: 'Certifié' },
     { deg: 'Licence en Télécommunication', school: 'ISC Kikwit', year: '2022 – 2024', tag: 'Diplômé' },
     { deg: 'Graduat Maintenance & Réseaux', school: 'ISC Kikwit', year: '2019 – 2022', tag: 'Diplômé' },
-    { deg: 'Développement Web MERN Full Stack', school: 'Tré Alfa Formation / Mbe Nova – Tunis', year: '2024', tag: 'Certifié' },
-    { deg: 'Incubation Entrepreneuriale', school: 'ICV 27e / CON VALORES – Espagne', year: '2023', tag: 'Certifié' },
     { deg: 'Baccalauréat Commerciale Informatique', school: 'ITC Ndungi / Kikwit', year: '2012 – 2018', tag: 'Diplômé' },
   ];
 
+
   const projects = [
-    { name: 'Système de Gestion Universitaire', tech: ['MERN', 'Tailwind', 'JWT'], role: 'Concepteur & Analyste', icon: '🎓', desc: "Travail de fin d'études – Gestion complète des étudiants, notes, emplois du temps, absences et rôles." },
-    { name: 'Application Guide Touristique RDC', tech: ['React', 'Node.js', 'MongoDB'], role: 'Full-Stack Developer', icon: '🌍', desc: 'Destinations, itinéraires, hébergements, avis voyageurs, système de réservation et back-office complet.' },
-    { name: 'Plateforme vente & location véhicules', tech: ['MERN', 'Dashboard', 'API'], role: 'Lead Developer', icon: '🚗', desc: 'Catalogue 1000+ voitures, réservations en ligne, garage intégré, back-office professionnel.' },
-    { name: 'Site Corporate OMDEVE Services', tech: ['React', 'UI/UX', 'Admin'], role: 'UI/UX & Full-Stack', icon: '💼', desc: 'Architecture 30+ pages, espace client personnalisé, gestion de devis et back-office admin avancé.' },
+
+   { 
+    name: "Application d'une agence d'expédition & logistique", 
+    tech: ['MERN', 'Tailwind', 'JWT', 'Socket.io'], 
+    role: 'Concepteur & Analyste', 
+    icon: '📦', 
+    desc: "Gestion complète des expéditions, suivi en temps réel des colis, calcul automatique des tarifs, génération de bordereaux d'expédition et tableau de bord logistique.",
+    link: 'https://doroosee45-lang.github.io/colis/',
+    demo: 'https://doroosee45-lang.github.io/colis/'
+  },
+    {
+      name: 'Plateforme vente & location véhicules',
+      tech: ['MERN', 'Dashboard', 'API'],
+      role: 'Lead Developer',
+      icon: '🚗',
+      desc: 'Catalogue 1000+ voitures, réservations en ligne, garage intégré, back-office professionnel.',
+      link: 'https://doroosee45-lang.github.io/1000voitures/',
+      demo: 'https://doroosee45-lang.github.io/1000voitures/'
+    },
+    {
+      name: 'Site Corporate OMEDEV Services',
+      tech: ['React', 'UI/UX', 'Admin'],
+      role: 'UI/UX & Full-Stack',
+      icon: '💼',
+      desc: 'Architecture 30+ pages, espace client personnalisé, gestion de devis et back-office admin avancé.',
+      link: 'https://69e2c946149edc5a354e7dea--spiffy-crostata-3cea16.netlify.app/',
+      demo: 'https://69e2c946149edc5a354e7dea--spiffy-crostata-3cea16.netlify.app/'
+    },
   ];
 
+
+
   const techSkills = [
-    { label: 'React / Node.js / Express', pct: 88 },
-    { label: 'MongoDB / SQL', pct: 82 },
-    { label: 'HTML / CSS / Tailwind', pct: 92 },
-    { label: 'Réseaux & Télécoms', pct: 85 },
-    { label: 'Maintenance IT', pct: 90 },
-    { label: 'Vidéosurveillance Hikvision', pct: 78 },
+    { label: 'React / Node.js / Express', pct: 60 },
+    { label: 'MongoDB / SQL', pct: 63 },
+    { label: 'HTML / CSS / Tailwind / Bootstrap', pct: 80 },
+    { label: 'Réseaux  Informatique & Télécoms', pct: 70 },
+    { label: 'Maintenance Informatique', pct: 60 },
+    { label: 'Vidéosurveillance Hikvision', pct: 58 },
   ];
 
   const testimonials = [
-    { name: 'Jean K.', role: 'CEO, TechCorp RDC', stars: 5, text: 'Meya a transformé notre infrastructure IT. Professionnalisme, réactivité et expertise technique au rendez-vous.' },
-    { name: 'Sarah M.', role: 'Directrice, Energy Solutions', stars: 5, text: 'Le site web développé est à la fois performant, élégant et parfaitement adapté à nos besoins. Un vrai partenaire tech.' },
-    { name: 'Marc L.', role: 'CTO, Digital Africa', stars: 5, text: "Son expertise MERN et sa capacité à gérer des projets complexes nous ont sauvé des mois de développement." },
+    { name: 'Mechack Yumbi.', role: 'CEO, General Energy', stars: 5, text: 'Meya a transformé notre infrastructure IT. Professionnalisme, réactivité et expertise technique au rendez-vous.' },
+    { name: 'Kitoko Abula Didier.', role: 'Directrice, Energy Solutions', stars: 5, text: 'Le site web développé est à la fois performant, élégant et parfaitement adapté à nos besoins. Un vrai partenaire tech.' },
+    { name: 'Congo Sphère.', role: 'CTO, Digital Africa', stars: 5, text: "Son expertise MERN et sa capacité à gérer des projets complexes nous ont sauvé des mois de développement." },
   ];
 
   // Styles réutilisables
@@ -616,80 +643,172 @@ export default function MeyaCV() {
       <style>{globalStyles}</style>
 
       {/* HERO */}
-      <section className="hero">
-        <div className="hero-bg" />
-        <div className="hero-grid" />
-        <div className="orb" style={{ width: 400, height: 400, background: 'rgba(37,99,235,0.08)', top: '10%', right: '5%' }} />
-        <div className="orb" style={{ width: 300, height: 300, background: 'rgba(29,78,216,0.07)', bottom: '15%', left: '3%', animationDelay: '3s' }} />
+<section className="hero">
+  <div className="hero-bg" />
+  <div className="hero-grid" />
+  <div className="orb" style={{ 
+    width: 400, height: 400, 
+    background: `radial-gradient(circle, ${styles.colors.electric[500]}20, transparent)`, 
+    top: '10%', right: '5%' 
+  }} />
+  <div className="orb" style={{ 
+    width: 300, height: 300, 
+    background: `radial-gradient(circle, ${styles.colors.gold}20, transparent)`, 
+    bottom: '15%', left: '3%', animationDelay: '3s' 
+  }} />
 
-        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-          <div className="hero-layout" style={{ display: 'flex', alignItems: 'center', gap: '5rem', padding: '4rem 0' }}>
-            {/* Photo gauche */}
-            <motion.div initial={{ opacity: 0, x: -50 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8, ease: 'easeOut' }}>
-              <div className="photo-frame">
-                <div className="photo-inner">
-                  <img src="https://meyaosee.github.io/hosp/os.jpg" alt="Meya Dorodoro" />
-                </div>
-                <div className="photo-corner tl" /><div className="photo-corner tr" />
-                <div className="photo-corner bl" /><div className="photo-corner br" />
-              </div>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.8, duration: 0.6 }}
-                style={{
-                  marginTop: '1.5rem', background: 'rgba(10,18,40,0.95)',
-                  border: '1px solid rgba(37,99,235,0.3)', borderRadius: '14px',
-                  padding: '1rem 1.25rem', display: 'flex', alignItems: 'center', gap: '0.75rem',
-                }}
-              >
-                <div style={{ width: 36, height: 36, borderRadius: '10px', background: 'rgba(37,99,235,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.1rem' }}>📍</div>
-                <div>
-                  <div style={{ fontSize: '0.72rem', color: '#7a8fa8', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Disponible à</div>
-                  <div style={{ fontSize: '0.88rem', color: '#f0f4ff', fontWeight: 600 }}>Tunis & Kinshasa</div>
-                </div>
-              </motion.div>
-            </motion.div>
-
-            {/* Infos droite */}
-            <motion.div style={{ flex: 1 }} initial={{ opacity: 0, x: 50 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8, delay: 0.15 }}>
-              <div className="status-badge"><div className="status-dot" />Disponible – Ingénieur Full Stack & IT</div>
-              <h1 className="hero-name"><span className="white">Meya</span> <span className="blue">Dorodoro</span></h1>
-              <p className="hero-title">◈ Ingénieur Informatique Appliquée · Full Stack MERN · Réseaux & Télécom</p>
-              <p className="hero-desc">Polyvalent et passionné, j'allie développement web (MERN), administration réseaux, maintenance IT et management de projet pour accompagner la transformation digitale de vos organisations.</p>
-
-              <div className="stat-pills">
-                {[{ n: 7, s: '+', l: "Ans d'exp." }, { n: 25, s: '+', l: 'Projets' }, { n: 30, s: '+', l: 'Clients' }, { n: 8, s: '', l: 'Certifications' }].map((st, i) => (
-                  <div key={i} className="stat-pill">
-                    <span className="num"><Counter end={st.n} suffix={st.s} /></span>
-                    <span className="lbl">{st.l}</span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="cta-group">
-                <a href="mailto:oseedoro@gmail.com" className="btn-primary">Me contacter →</a>
-                <a href="tel:+21655116324" className="btn-ghost">+216 55 116 324</a>
-              </div>
-
-              <motion.div
-                initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-                transition={{ delay: 1, duration: 0.6 }}
-                style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginTop: '1.75rem' }}
-              >
-                {['React', 'Node.js', 'MongoDB', 'Express', 'Tailwind', 'Linux', 'Cisco', 'Hikvision'].map(t => (
-                  <span key={t} className="skill-tag">{t}</span>
-                ))}
-              </motion.div>
-            </motion.div>
+  <div className="container" style={{ position: 'relative', zIndex: 2 }}>
+    <div className="hero-layout" style={{ 
+      display: 'flex', 
+      alignItems: 'center', 
+      gap: '5rem', 
+      padding: '4rem 0',
+      flexWrap: 'wrap',
+      justifyContent: 'center'
+    }}>
+      
+      {/* Photo gauche */}
+      <motion.div 
+        initial={{ opacity: 0, x: -50 }} 
+        animate={{ opacity: 1, x: 0 }} 
+        transition={{ duration: 0.8, ease: 'easeOut' }}
+      >
+        <div className="photo-frame">
+          <div className="photo-inner">
+            <img src="https://meyaosee.github.io/hosp/os.jpg" alt="Meya Dorodoro" />
           </div>
+          <div className="photo-corner tl" />
+          <div className="photo-corner tr" />
+          <div className="photo-corner bl" />
+          <div className="photo-corner br" />
+        </div>
+        
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.8, duration: 0.6 }}
+          style={{
+            marginTop: '1.5rem',
+            background: `rgba(10,18,40,0.95)`,
+            border: `1px solid ${styles.colors.electric[500]}30`,
+            borderRadius: '14px',
+            padding: '1rem 1.25rem',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.75rem',
+            backdropFilter: 'blur(10px)'
+          }}
+        >
+          <div style={{ 
+            width: 36, height: 36, 
+            borderRadius: '10px', 
+            background: `rgba(59,130,246,0.15)`, 
+            display: 'flex', 
+            alignItems: 'center', 
+            justifyContent: 'center', 
+            fontSize: '1.1rem' 
+          }}>
+            📍
+          </div>
+          <div>
+            <div style={{ 
+              fontSize: '0.72rem', 
+              color: styles.colors.gray[400], 
+              textTransform: 'uppercase', 
+              letterSpacing: '0.08em' 
+            }}>
+              Disponible à
+            </div>
+            <div style={{ 
+              fontSize: '0.88rem', 
+              color: styles.colors.white, 
+              fontWeight: 600 
+            }}>
+              Tunis & Kinshasa
+            </div>
+          </div>
+        </motion.div>
+      </motion.div>
+
+      {/* Infos droite */}
+      <motion.div 
+        style={{ flex: 1, minWidth: '280px' }} 
+        initial={{ opacity: 0, x: 50 }} 
+        animate={{ opacity: 1, x: 0 }} 
+        transition={{ duration: 0.8, delay: 0.15 }}
+      >
+        <div className="status-badge">
+          <div className="status-dot" />
+          Disponible – Ingénieur Full Stack & IT
+        </div>
+        
+        <h1 className="hero-name">
+          <span className="white">Meya</span>{" "}
+          <span className="blue">Dorodoro</span>
+        </h1>
+        
+        <p className="hero-title">
+          ◈ Ingénieur Informatique Appliquée · Full Stack MERN · Réseaux & Télécom
+        </p>
+        
+        <p className="hero-desc">
+          Polyvalent et passionné, j'allie développement web (MERN), administration réseaux, 
+          maintenance IT et management de projet pour accompagner la transformation digitale 
+          de vos organisations.
+        </p>
+
+        <div className="stat-pills">
+          {[
+            { n: 7, s: '+', l: "Ans d'exp." },
+            { n: 6, s: '+', l: 'Projets' },
+            { n: 7, s: '+', l: 'Clients' },
+            { n: 7, s: '', l: 'Certifications' }
+          ].map((st, i) => (
+            <div key={i} className="stat-pill">
+              <span className="num">
+                <Counter end={st.n} suffix={st.s} duration={2000} />
+              </span>
+              <span className="lbl">{st.l}</span>
+            </div>
+          ))}
         </div>
 
-        <div style={{ position: 'absolute', bottom: -1, left: 0, right: 0 }}>
-          <svg viewBox="0 0 1440 80" preserveAspectRatio="none" style={{ width: '100%', height: 60, display: 'block' }}>
-            <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#172554" />
-          </svg>
+        <div className="cta-group">
+          <a href="mailto:oseedoro@gmail.com" className="btn-primary">
+            Me contacter →
+          </a>
+          <a href="tel:+21655116324" className="btn-ghost">
+            +216 5555 0359
+          </a>
         </div>
-      </section>
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1, duration: 0.6 }}
+          style={{ 
+            display: 'flex', 
+            flexWrap: 'wrap', 
+            gap: '0.5rem', 
+            marginTop: '1.75rem' 
+          }}
+        >
+          {['React', 'Node.js', 'MongoDB', 'Express', 'Tailwind', 'Linux', 'Cisco', 'Bootstrap', 'CSS'].map(t => (
+            <span key={t} className="skill-tag">{t}</span>
+          ))}
+        </motion.div>
+      </motion.div>
+    </div>
+  </div>
+
+  {/* Vague décorative */}
+  <div style={{ position: 'absolute', bottom: -1, left: 0, right: 0 }}>
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" style={{ width: '100%', height: 60, display: 'block' }}>
+      <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill={styles.colors.navy[950]} />
+    </svg>
+  </div>
+</section>
+
 
       {/* À PROPOS + NIVEAU TECHNIQUE */}
       <section>
@@ -704,18 +823,21 @@ export default function MeyaCV() {
               </motion.div>
             </motion.div>
 
+
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
               <motion.div variants={fadeUp}>
                 <div className="section-tag">Niveau technique</div>
                 <h2 className="section-title">Maîtrise<br />des outils</h2>
               </motion.div>
-              <motion.div variants={fadeUp} style={{ marginTop: '2rem' }}>
+              <motion.div variants={fadeUp} style={{ marginTop: '1.rem' }}>
                 {techSkills.map((s, i) => <SkillBar key={i} label={s.label} pct={s.pct} />)}
               </motion.div>
             </motion.div>
           </div>
         </div>
       </section>
+
+
 
       {/* COMPÉTENCES CLÉS */}
       <section className="section-alt">
@@ -803,40 +925,117 @@ export default function MeyaCV() {
         </div>
       </section>
 
-      {/* PROJETS */}
-      <section className="section-alt">
-        <div className="container">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} style={{ marginBottom: '3.5rem', textAlign: 'center' }}>
-            <motion.div variants={fadeUp}><div className="section-tag" style={{ justifyContent: 'center' }}>Réalisations</div></motion.div>
-            <motion.h2 variants={fadeUp} className="section-title">Projets majeurs</motion.h2>
-            <motion.p variants={fadeUp} className="section-sub" style={{ margin: '0 auto' }}>Des applications web et systèmes complexes livrés avec succès</motion.p>
-          </motion.div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px,1fr))', gap: '1.5rem' }}>
-            {projects.map((p, i) => (
-              <motion.div key={i}
-                initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }} transition={{ delay: i * 0.1 }}
-                className="card"
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1rem' }}>
-                  <div style={{ width: 52, height: 52, borderRadius: 14, background: 'rgba(37,99,235,0.12)', border: '1px solid rgba(37,99,235,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.8rem' }}>
-                    {p.icon}
-                  </div>
-                  <span style={{ fontSize: '0.7rem', color: styles.colors.electric[400], background: 'rgba(37,99,235,0.1)', border: '1px solid rgba(37,99,235,0.25)', borderRadius: 99, padding: '0.3rem 0.7rem', fontWeight: 600 }}>
-                    {p.role}
-                  </span>
-                </div>
-                <h3>{p.name}</h3>
-                <p>{p.desc}</p>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginTop: '0.75rem' }}>
-                  {p.tech.map(t => <span key={t} className="skill-tag">{t}</span>)}
-                </div>
-              </motion.div>
-            ))}
+      {/* PROJETS */}
+      {/* PROJETS */}
+<section className="section-alt">
+  <div className="container">
+    <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} style={{ marginBottom: '3.5rem', textAlign: 'center' }}>
+      <motion.div variants={fadeUp}><div className="section-tag" style={{ justifyContent: 'center' }}>Réalisations</div></motion.div>
+      <motion.h2 variants={fadeUp} className="section-title">Projets majeurs</motion.h2>
+      <motion.p variants={fadeUp} className="section-sub" style={{ margin: '0 auto' }}>Des applications web et systèmes complexes livrés avec succès</motion.p>
+    </motion.div>
+
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px,1fr))', gap: '1.5rem' }}>
+      {projects.map((p, i) => (
+        <motion.div key={i}
+          initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }} transition={{ delay: i * 0.1 }}
+          className="card"
+          style={{ display: 'flex', flexDirection: 'column', height: '100%' }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1rem' }}>
+            <div style={{ width: 52, height: 52, borderRadius: 14, background: 'rgba(37,99,235,0.12)', border: '1px solid rgba(37,99,235,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.8rem' }}>
+              {p.icon}
+            </div>
+            <span style={{ fontSize: '0.7rem', color: styles.colors.electric[400], background: 'rgba(37,99,235,0.1)', border: '1px solid rgba(37,99,235,0.25)', borderRadius: 99, padding: '0.3rem 0.7rem', fontWeight: 600 }}>
+              {p.role}
+            </span>
           </div>
-        </div>
-      </section>
+          <h3 style={{ marginBottom: '0.75rem' }}>{p.name}</h3>
+          <p style={{ flex: 1, marginBottom: '1rem' }}>{p.desc}</p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginBottom: '1rem' }}>
+            {p.tech.map(t => <span key={t} className="skill-tag">{t}</span>)}
+          </div>
+          
+          {/* Boutons de liens */}
+          <div style={{ display: 'flex', gap: '0.75rem', marginTop: 'auto', paddingTop: '1rem', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
+            <motion.a
+              href={p.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              style={{
+                flex: 1,
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '0.5rem',
+                padding: '0.6rem 1rem',
+                background: 'rgba(37,99,235,0.1)',
+                border: '1px solid rgba(37,99,235,0.3)',
+                borderRadius: '8px',
+                color: '#3B82F6',
+                fontSize: '0.85rem',
+                fontWeight: 500,
+                textDecoration: 'none',
+                transition: 'all 0.2s ease',
+                cursor: 'pointer'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = 'rgba(37,99,235,0.2)';
+                e.currentTarget.style.borderColor = 'rgba(37,99,235,0.5)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = 'rgba(37,99,235,0.1)';
+                e.currentTarget.style.borderColor = 'rgba(37,99,235,0.3)';
+              }}
+            >
+              <span>📦</span>
+              Code source
+            </motion.a>
+            
+            <motion.a
+              href={p.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              style={{
+                flex: 1,
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '0.5rem',
+                padding: '0.6rem 1rem',
+                background: '#3B82F6',
+                border: '1px solid #3B82F6',
+                borderRadius: '8px',
+                color: 'white',
+                fontSize: '0.85rem',
+                fontWeight: 500,
+                textDecoration: 'none',
+                transition: 'all 0.2s ease',
+                cursor: 'pointer'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = '#2563EB';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = '#3B82F6';
+              }}
+            >
+              <span>🔗</span>
+              Voir le projet
+            </motion.a>
+          </div>
+        </motion.div>
+      ))}
+    </div>
+  </div>
+</section>
+
 
       {/* FORMATIONS */}
       <section>

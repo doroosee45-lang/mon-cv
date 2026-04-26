@@ -310,12 +310,12 @@ export default function ExperiencesPage() {
   const experiences = [
     {
       title: "Chef de projet digital & UI/UX",
-      company: "OMDEVE Services",
+      company: "OMEDEV Services",
       date: "2024 – Aujourd'hui",
       active: true,
       location: "Tunis / Kinshasa",
       description: "Conception et architecture complète d'un site web de 30+ pages (front-office, espace client, back-office admin) pour une entreprise de services numériques et énergétiques.",
-      tags: ["UI/UX", "React", "Node.js", "MongoDB", "Architecture"],
+      tags: ["UI/UX", "React", "Node.js", "MongoDB", "Architecture & realisation"],
       icon: "🚀"
     },
     {
@@ -402,10 +402,10 @@ export default function ExperiencesPage() {
 
   // Statistiques
   const stats = [
-    { number: "9+", label: "Expériences" },
-    { number: "5", label: "Entreprises" },
-    { number: "3", label: "Pays" },
-    { number: "100%", label: "Satisfaction" }
+    { number: "7+", label: "Expériences" },
+    { number: "2", label: "Entreprises" },
+    { number: "2", label: "Pays" },
+    { number: "85%", label: "Satisfaction" }
   ];
 
   // Couleurs pour les icônes

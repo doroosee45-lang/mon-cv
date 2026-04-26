@@ -308,23 +308,25 @@ const SectionHeader = ({ badge, title, subtitle }) => (
 
 export default function ProjectsPage() {
   // Données des projets avec liens
+  // Données des projets avec liens
   const projects = [
+    // ========== PROJETS WEB EXISTANTS ==========
     {
       title: "Système de Gestion Universitaire",
-      role: "Concepteur & Analyste fonctionnel",
-      date: "2024",
+      role: "Concepteur & Analyste fonctionnel persionnellement développé",
+      date: "2026",
       description: "Travail de fin d'étude – Conception et analyse fonctionnelle d'un système complet de gestion universitaire (étudiants, notes, emplois du temps, absences, rôles utilisateurs).",
       technologies: ["MERN", "Tailwind CSS", "JWT", "MongoDB"],
       icon: "🎓",
       type: "academic",
       color: styles.colors.electric[500],
-      link: "https://gestion-universitaire-exemple.com",
-      demoLink: "https://demo-gestion-universitaire.com"
+      link: "https://grand-pegasus-444548.netlify.app/login",
+      demoLink: "https://grand-pegasus-444548.netlify.app/login"
     },
     {
       title: "Application Guide Touristique RDC",
       role: "Développeur Full-Stack MERN",
-      date: "2024",
+      date: "2026",
       description: "Travail de fin de formation – Application web complète de guide touristique pour la RDC avec destinations, itinéraires, hébergements, avis voyageurs et back-office.",
       technologies: ["React", "Node.js", "MongoDB", "Express", "Tailwind"],
       icon: "🗺️",
@@ -335,8 +337,8 @@ export default function ProjectsPage() {
     },
     {
       title: "Plateforme vente & location véhicules",
-      role: "Lead Developer",
-      date: "2024",
+      role: "devéloppeur Full-Stack MERN developé seul",
+      date: "2026",
       description: "Création d'un site professionnel complet (20+ pages) pour une entreprise de vente/location de véhicules avec garage intégré – Catalogue de 1000+ voitures, réservations, back-office.",
       technologies: ["MERN", "Dashboard", "API REST", "Stripe"],
       icon: "🚗",
@@ -347,8 +349,8 @@ export default function ProjectsPage() {
     },
     {
       title: "Site Corporate OMDEVE Services",
-      role: "UI/UX & Full-Stack",
-      date: "2024",
+      role: "UI/UX & Full-Stack Developer developé seul",
+      date: "2026",
       description: "Architecture complète d'un site web de 30+ pages (front-office, espace client, back-office admin) pour une entreprise de services numériques et énergétiques.",
       technologies: ["React", "UI/UX", "Node.js", "MongoDB", "Tailwind"],
       icon: "💼",
@@ -360,7 +362,7 @@ export default function ProjectsPage() {
     {
       title: "Supervision numérique – Projet écologique",
       role: "Chef de projet digital",
-      date: "2023",
+      date: "2026",
       description: "Supervision numérique de la réalisation d'un projet de travaux de construction écologique sur le site de N'sele à Kinshasa.",
       technologies: ["Gestion de projet", "Coordination", "Suivi"],
       icon: "🌿",
@@ -382,9 +384,21 @@ export default function ProjectsPage() {
       demoLink: null
     },
     {
+      title: "Application complet de bureau d'étude d'un architecte",
+      role: "Chef de projet digital développé seul",
+      date: "2025-2026",
+      description: "Une application complète de bureau d'étude pour un architecte développé pour ABula Kitoko Didier pour la gestion de ses projets.",
+      technologies: ["HTML", "CSS", "REACT", "NODEJS", "MONGODB", "EXPRESS"],
+      icon: "🏛️",
+      type: "personal",
+      color: styles.colors.gold,
+      link: "https://chic-mandazi-9ae240.netlify.app/",
+      demoLink: "https://chic-mandazi-9ae240.netlify.app/",
+    },
+    {
       title: "Plateforme logistique – Agence d'expédition de colis",
       role: "Développeur Full-Stack & Logistic Manager",
-      date: "2024",
+      date: "2025-2026",
       description: "Conception et développement d'une plateforme complète de gestion logistique pour une agence d'expédition de colis. Suivi des colis en temps réel, calcul des tarifs, génération d'étiquettes, gestion des tournées et tableau de bord administrateur.",
       technologies: ["React", "Node.js", "MongoDB", "Express", "Socket.io", "Leaflet", "JWT"],
       icon: "📦",
@@ -392,7 +406,92 @@ export default function ProjectsPage() {
       color: styles.colors.electric[500],
       link: "https://doroosee45-lang.github.io/colis/",
       demoLink: "https://demo-logistique.com"
-    }
+    },
+
+    // ========== NOUVEAUX PROJETS RÉSEAUX INFORMATIQUE ==========
+    {
+      title: "Infrastructure réseau sécurisée pour une PME",
+      role: "Membre d'equipe",
+      date: "2022-2023",
+      description: "Conception et déploiement d'une infrastructure réseau complète pour une PME de 10 employés. Mise en place VLAN, pare-feu, VPN site-to-site, serveur DHCP/DNS, et politique de sécurité zero-trust.",
+      technologies: ["Cisco Packet Tracer", "VLAN", "VPN", "Firewall", "DHCP", "DNS", "Zero-trust"],
+      icon: "🌐",
+      type: "network",
+      color: styles.colors.electric[500],
+      link: "#",
+      demoLink: "#"
+    },
+    {
+      title: "Virtualisation d'un datacenter avec Proxmox",
+      role: "Membre d'equipe",
+      date: "2022-2023",
+      description: "Migration d'un datacenter physique vers une infrastructure virtualisée avec Proxmox VE. Configuration de 5 serveurs physiques en cluster, gestion des VM, sauvegardes automatisées et haute disponibilité.",
+      technologies: ["Proxmox VE", "KVM", "LXC", "Ceph", "ZFS", "HA Cluster"],
+      icon: "🏢",
+      type: "network",
+      color: styles.colors.electric[400],
+      link: "#",
+      demoLink: "#"
+    },
+    {
+      title: "Déploiement d'un serveur de messagerie sécurisé",
+      role: "Membre d'equipe",
+      date: "2024",
+      description: "Mise en place d'une solution de messagerie complète avec Postfix, Dovecot, Roundcube, et configuration complète du chiffrement TLS, SPF, DKIM, DMARC. Intégration avec un annuaire LDAP.",
+      technologies: ["Postfix", "Dovecot", "Roundcube", "LDAP", "TLS/SSL", "DKIM", "DMARC"],
+      icon: "📧",
+      type: "network",
+      color: styles.colors.gold,
+      link: "#",
+      demoLink: "#"
+    },
+    {
+      title: "Supervision réseau avec Zabbix & Grafana",
+      role: "Membre d'equipe",
+      date: "2024",
+      description: "Déploiement d'une solution complète de supervision réseau pour surveiller 200+ équipements. Configuration des alertes en temps réel, tableau de bord Grafana personnalisé, et monitoring des performances.",
+      technologies: ["Zabbix", "Grafana", "SNMP", "NetFlow", "Prometheus", "AlertManager"],
+      icon: "📊",
+      type: "network",
+      color: styles.colors.electric[500],
+      link: "#",
+      demoLink: "#"
+    },
+
+    // ========== FORMATIONS DONNÉES AUX ÉTUDIANTS ==========
+    {
+      title: "Formation complète sur le bureautique (Microsoft Office)",
+      role: "Formateur certifié",
+      date: "2022-2023",
+      description: "Formation complète sur l'utilisation de Microsoft Office (Word, Excel, PowerPoint) pour améliorer la productivité et la qualité du travail.",
+      technologies: ["Microsoft Word", "Microsoft Excel", "Microsoft PowerPoint"],
+      icon: "🎯",
+      type: "training",
+      color: styles.colors.gold,
+      students: 25,
+      duration: "30h",
+      link: "#",
+      demoLink: "#"
+    },
+
+
+     {
+      title: "Agents sous-traitants techniciens de cablages  Canal Box Kinshasa",
+      role: "Agents sous-traitants techniciens de cablages  Canal Box Kinshasa",
+      date: "2022-2023",
+      description: "Agents sous-traitants techniciens de cablages  Canal Box Kinshasa",
+      technologies: ["Cablage", "Installation", "Maintenance"],
+      icon: "🎯",
+      type: "training",
+      color: styles.colors.gold,
+      students: 25,
+      duration: "30h",
+      link: "#",
+      demoLink: "#"
+    },
+
+
+ 
   ];
 
   // Statistiques
@@ -412,8 +511,8 @@ export default function ProjectsPage() {
     { id: "personal", label: "Personnels" }
   ];
 
-  const filteredProjects = activeFilter === "all" 
-    ? projects 
+  const filteredProjects = activeFilter === "all"
+    ? projects
     : projects.filter(p => p.type === activeFilter);
 
   return (
@@ -481,11 +580,10 @@ export default function ProjectsPage() {
               <motion.button
                 key={filter.id}
                 onClick={() => setActiveFilter(filter.id)}
-                className={`px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
-                  activeFilter === filter.id
-                    ? 'bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-lg'
-                    : 'bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 border border-white/10'
-                }`}
+                className={`px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 ${activeFilter === filter.id
+                  ? 'bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-lg'
+                  : 'bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 border border-white/10'
+                  }`}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
               >
@@ -512,28 +610,28 @@ export default function ProjectsPage() {
                 <div className="project-icon" style={{ background: `${project.color}20`, color: project.color }}>
                   <span style={{ fontSize: '1.8rem' }}>{project.icon}</span>
                 </div>
-                
+
                 <div className="project-role">{project.role}</div>
                 <h3 className="project-title">{project.title}</h3>
-                
+
                 <div className="flex items-center gap-2 text-gray-500 text-xs mb-2">
                   <Calendar size={12} />
                   <span>{project.date}</span>
                 </div>
-                
+
                 <p className="project-desc">{project.description}</p>
-                
+
                 <div className="project-tech">
                   {project.technologies.map((tech, techIdx) => (
                     <span key={techIdx} className="tech-tag">{tech}</span>
                   ))}
                 </div>
-                
+
                 <div className="project-links">
                   {project.link && (
-                    <a 
-                      href={project.link} 
-                      target="_blank" 
+                    <a
+                      href={project.link}
+                      target="_blank"
                       rel="noopener noreferrer"
                       className="project-link"
                     >
@@ -541,9 +639,9 @@ export default function ProjectsPage() {
                     </a>
                   )}
                   {project.demoLink && (
-                    <a 
-                      href={project.demoLink} 
-                      target="_blank" 
+                    <a
+                      href={project.demoLink}
+                      target="_blank"
                       rel="noopener noreferrer"
                       className="project-link"
                     >
@@ -560,12 +658,12 @@ export default function ProjectsPage() {
       {/* TECHNOLOGIES MAÎTRISÉES */}
       <section className="section-alt">
         <div className="container">
-          <SectionHeader 
+          <SectionHeader
             badge="Stack technique"
             title="Technologies maîtrisées"
             subtitle="Les outils et technologies que j'utilise au quotidien"
           />
-          
+
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
             {[
               { icon: "⚛️", label: "React", color: styles.colors.electric[500] },

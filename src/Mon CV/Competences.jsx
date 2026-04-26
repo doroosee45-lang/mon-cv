@@ -240,16 +240,16 @@ const SectionHeader = ({ badge, title, subtitle }) => (
 const SkillProgress = ({ name, level, description, color, delay }) => {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-50px' });
-  
+
   return (
     <div ref={ref}>
       <div className="flex justify-between items-center mb-1">
         <span className="text-white font-medium text-sm">{name}</span>
-        <motion.span 
+        <motion.span
           initial={{ opacity: 0, x: 10 }}
           animate={inView ? { opacity: 1, x: 0 } : {}}
           transition={{ delay: delay + 0.3 }}
-          className="text-xs" 
+          className="text-xs"
           style={{ color }}
         >
           {level}%
@@ -264,7 +264,7 @@ const SkillProgress = ({ name, level, description, color, delay }) => {
           style={{ background: `linear-gradient(90deg, ${color}, ${styles.colors.gold})` }}
         />
       </div>
-      <motion.p 
+      <motion.p
         initial={{ opacity: 0 }}
         animate={inView ? { opacity: 1 } : {}}
         transition={{ delay: delay + 0.4 }}
@@ -284,12 +284,12 @@ export default function CompetencesPage() {
       icon: <Code size={28} />,
       color: styles.colors.electric[500],
       skills: [
-        { name: 'HTML / CSS', level: 92, description: 'Création de sites responsive et modernes' },
-        { name: 'JavaScript', level: 88, description: 'ES6+, manipulation du DOM, asynchrone' },
-        { name: 'React', level: 90, description: 'Composants, hooks, state management' },
-        { name: 'Node.js / Express', level: 85, description: 'API REST, middleware, authentification' },
+        { name: 'HTML / CSS', level: 79, description: 'Création de sites responsive et modernes' },
+        { name: 'JavaScript', level: 76, description: 'ES6+, manipulation du DOM, asynchrone' },
+        { name: 'React', level: 75, description: 'Composants, hooks, state management' },
+        { name: 'Node.js / Express', level: 78, description: 'API REST, middleware, authentification' },
         { name: 'MongoDB', level: 82, description: 'Modélisation, agrégation, optimisation' },
-        { name: 'C / C++', level: 75, description: 'Algorithmique, programmation système' },
+        { name: 'C / C++', level: 60, description: 'Algorithmique, programmation système' },
       ]
     },
     {
@@ -297,11 +297,12 @@ export default function CompetencesPage() {
       icon: <Wifi size={28} />,
       color: styles.colors.electric[400],
       skills: [
-        { name: 'Conception réseau', level: 88, description: 'Architecture LAN/WAN, topologies' },
-        { name: 'Configuration', level: 85, description: 'Routeurs, switchs, pare-feu' },
-        { name: 'Fibre optique', level: 80, description: 'Installation, soudure, test' },
-        { name: 'VPN & Sécurité', level: 82, description: 'Site-to-site, SSL, IPsec' },
-        { name: 'VoIP', level: 75, description: 'Communication unifiée, PBX' },
+        { name: 'Conception réseau', level: 70, description: 'Architecture LAN/WAN, topologies' },
+        { name: 'Configuration', level: 74, description: 'Routeurs, switchs, pare-feu' },
+        { name: 'Fibre optique', level: 40, description: 'Installation, soudure, test' },
+        { name: 'VPN & Sécurité', level: 66, description: 'Site-to-site, SSL, IPsec' },
+        { name: 'VoIP', level: 52, description: 'Communication unifiée, PBX' },
+        { name: 'Machines virtuelles', level: 79, description: 'Hyperviseurs, conteneurs, cloud' },
       ]
     },
     {
@@ -309,11 +310,11 @@ export default function CompetencesPage() {
       icon: <Wrench size={28} />,
       color: styles.colors.gold,
       skills: [
-        { name: 'Hardware', level: 90, description: 'Diagnostic, réparation, upgrade' },
-        { name: 'Software', level: 88, description: 'Installation, configuration, mise à jour' },
-        { name: 'Antivirus', level: 85, description: 'Protection, détection, suppression' },
-        { name: 'Helpdesk', level: 90, description: 'Support utilisateur, ticketing' },
-        { name: 'Sauvegarde', level: 82, description: 'Stratégie, restauration, cloud' },
+        { name: 'Hardware', level: 65, description: 'Diagnostic, réparation, upgrade' },
+        { name: 'Software', level: 78, description: 'Installation, configuration, mise à jour' },
+        { name: 'Antivirus', level: 65, description: 'Protection, détection, suppression' },
+        { name: 'Helpdesk', level: 60, description: 'Support utilisateur, ticketing' },
+        { name: 'Sauvegarde', level: 62, description: 'Stratégie, restauration, cloud' },
       ]
     },
     {
@@ -321,10 +322,10 @@ export default function CompetencesPage() {
       icon: <FileText size={28} />,
       color: styles.colors.electric[400],
       skills: [
-        { name: 'Microsoft Word', level: 95, description: 'Rédaction, mise en forme, modèles' },
-        { name: 'Microsoft Excel', level: 92, description: 'Formules, tableaux croisés, VBA' },
-        { name: 'Microsoft Access', level: 85, description: 'Bases de données, formulaires, requêtes' },
-        { name: 'PowerPoint', level: 88, description: 'Présentations professionnelles' },
+        { name: 'Microsoft Word', level: 75, description: 'Rédaction, mise en forme, modèles' },
+        { name: 'Microsoft Excel', level: 72, description: 'Formules, tableaux croisés, VBA' },
+        { name: 'Microsoft Access', level: 75, description: 'Bases de données, formulaires, requêtes' },
+        { name: 'PowerPoint', level: 68, description: 'Présentations professionnelles' },
       ]
     },
     {
@@ -332,10 +333,10 @@ export default function CompetencesPage() {
       icon: <Shield size={28} />,
       color: styles.colors.electric[500],
       skills: [
-        { name: 'Hikvision', level: 85, description: 'Installation et configuration' },
-        { name: 'CCTV', level: 82, description: 'Caméras IP, NVR, enregistrement' },
-        { name: "Contrôle d'accès", level: 78, description: 'Badge, biométrie, gestion' },
-        { name: 'Sécurité périmètre', level: 80, description: 'Alarmes, détection intrusion' },
+        { name: 'Hikvision', level: 65, description: 'Installation et configuration' },
+        { name: 'CCTV', level: 52, description: 'Caméras IP, NVR, enregistrement' },
+        { name: "Contrôle d'accès", level: 68, description: 'Badge, biométrie, gestion' },
+        { name: 'Sécurité périmètre', level: 70, description: 'Alarmes, détection intrusion' },
       ]
     },
     {
@@ -343,9 +344,9 @@ export default function CompetencesPage() {
       icon: <Briefcase size={28} />,
       color: styles.colors.gold,
       skills: [
-        { name: 'Planification', level: 85, description: 'Roadmap, jalons, livrables' },
+        { name: 'Planification', level: 65, description: 'Roadmap, jalons, livrables' },
         { name: 'Suivi & reporting', level: 82, description: 'Tableaux de bord, KPIs' },
-        { name: 'Coordination', level: 88, description: 'Équipes, parties prenantes' },
+        { name: 'Coordination', level: 78, description: 'Équipes, parties prenantes' },
         { name: 'Méthodologies', level: 80, description: 'Agile, Scrum, cycle en V' },
       ]
     },
@@ -354,10 +355,10 @@ export default function CompetencesPage() {
       icon: <GraduationCap size={28} />,
       color: styles.colors.electric[400],
       skills: [
-        { name: 'Formation technique', level: 90, description: 'Bureautique, IT, développement' },
-        { name: 'Transfert de compétences', level: 88, description: 'Accompagnement, tutorat' },
-        { name: 'Création de contenu', level: 85, description: 'Supports, exercices, quiz' },
-        { name: 'Évaluation', level: 82, description: 'Tests, certification' },
+        { name: 'Formation technique', level: 70, description: 'Bureautique, IT, développement' },
+        { name: 'Transfert de compétences', level: 78, description: 'Accompagnement, tutorat' },
+        { name: 'Création de contenu', level: 75, description: 'Supports, exercices, quiz' },
+        { name: 'Évaluation', level: 72, description: 'Tests, certification' },
       ]
     },
   ];
@@ -383,11 +384,11 @@ export default function CompetencesPage() {
   ];
 
   const certifications = [
-    { name: 'Hikvision Certified', issuer: 'Hikvision', year: '2023', icon: '📹' },
-    { name: 'MERN Full Stack', issuer: 'Tré Alfa Formation', year: '2024', icon: '⚡' },
-    { name: 'Incubation Entrepreneuriale', issuer: 'CON VALORES (Espagne)', year: '2023', icon: '🚀' },
-    { name: 'Gestion de projet', issuer: 'UK-CENA', year: '2023', icon: '📊' },
-    { name: 'Cisco CCNA', issuer: 'ISC Kikwit', year: '2023', icon: '🌐' },
+    { name: 'Hikvision Certified', issuer: 'Hikvision', year: '2024', icon: '📹' },
+    { name: 'MERN Full Stack', issuer: 'Tré Alfa Formation', year: '2026', icon: '⚡' },
+    { name: 'Incubation Entrepreneuriale', issuer: 'CON VALORES (Espagne)', year: '2026', icon: '🚀' },
+    { name: 'Gestion de projet', issuer: 'UK-CENA', year: '2024', icon: '📊' },
+    { name: 'Entrepreneuriat', issuer: 'Cemav RDC', year: '2023', icon: '🌐' },
     { name: 'Microsoft Office Specialist', issuer: 'Certification', year: '2022', icon: '📝' },
   ];
 
@@ -435,7 +436,7 @@ export default function CompetencesPage() {
             <h2 className="section-title">Ma stack technique</h2>
             <p className="section-sub" style={{ margin: '0 auto' }}>Les technologies que je maîtrise au quotidien</p>
           </div>
-          <motion.div 
+          <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: '-50px' }}
@@ -464,7 +465,7 @@ export default function CompetencesPage() {
       {/* CATÉGORIES DE COMPÉTENCES */}
       <section>
         <div className="container">
-          <SectionHeader 
+          <SectionHeader
             badge="Expertises détaillées"
             title="Compétences par domaine"
             subtitle="Chaque compétence est accompagnée de son niveau de maîtrise"
@@ -481,7 +482,7 @@ export default function CompetencesPage() {
                 className="card"
               >
                 <div className="flex items-center gap-3 mb-4 pb-3 border-b border-white/10">
-                  <motion.div 
+                  <motion.div
                     className="w-10 h-10 rounded-lg flex items-center justify-center"
                     style={{ background: `${category.color}20`, color: category.color }}
                     whileHover={{ scale: 1.1, rotate: 5 }}
@@ -493,7 +494,7 @@ export default function CompetencesPage() {
                 </div>
                 <div className="space-y-4">
                   {category.skills.map((skill, skillIdx) => (
-                    <SkillProgress 
+                    <SkillProgress
                       key={skillIdx}
                       name={skill.name}
                       level={skill.level}
@@ -512,7 +513,7 @@ export default function CompetencesPage() {
       {/* COMPÉTENCES TRANSVERSALES */}
       <section className="section-alt">
         <div className="container">
-          <SectionHeader 
+          <SectionHeader
             badge="Savoir-être"
             title="Compétences transversales"
             subtitle="Au-delà de la technique, des qualités humaines essentielles"
@@ -529,7 +530,7 @@ export default function CompetencesPage() {
                 whileHover={{ y: -6 }}
                 className="card text-center p-5 cursor-pointer"
               >
-                <motion.div 
+                <motion.div
                   className="w-12 h-12 rounded-xl mx-auto mb-3 flex items-center justify-center"
                   style={{ background: `${skill.color}20`, color: skill.color }}
                   whileHover={{ scale: 1.1, rotate: 360 }}
@@ -548,7 +549,7 @@ export default function CompetencesPage() {
       {/* CERTIFICATIONS */}
       <section>
         <div className="container">
-          <SectionHeader 
+          <SectionHeader
             badge="Reconnaissances"
             title="Certifications & Formations"
             subtitle="Des formations certifiantes pour valider mon expertise"
@@ -565,7 +566,7 @@ export default function CompetencesPage() {
                 whileHover={{ y: -4, x: 4 }}
                 className="card p-4 flex items-center gap-3 cursor-pointer"
               >
-                <motion.div 
+                <motion.div
                   className="w-12 h-12 rounded-lg flex items-center justify-center text-2xl"
                   style={{ background: `${styles.colors.gold}15`, border: `1px solid ${styles.colors.gold}30` }}
                   whileHover={{ scale: 1.1, rotate: 10 }}

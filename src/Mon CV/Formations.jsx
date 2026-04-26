@@ -424,7 +424,7 @@ export default function FormationsPage() {
     { number: "8+", label: "Formations" },
     { number: "6", label: "Certifications" },
     { number: "4", label: "Domaines" },
-    { number: "100%", label: "Compétences" }
+    { number: "80%", label: "Compétences" }
   ];
 
   // Couleurs pour les icônes
